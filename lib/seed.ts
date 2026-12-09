@@ -1,4 +1,5 @@
 import type Database from "better-sqlite3";
+import bcrypt from "bcryptjs";
 
 /**
  * Seeds the builtin catalog (systems, news, ratebooks, demo account).
@@ -86,7 +87,6 @@ export function seedDatabase(db: Database.Database) {
     | { id: number }
     | undefined;
   if (!demo) {
-    const bcrypt = require("bcryptjs") as typeof import("bcryptjs");
     const info = db
       .prepare(
         `INSERT INTO users (phone, full_name, cafe_name, province, city, contact_phone, password_hash, plan, trial_ends_at)

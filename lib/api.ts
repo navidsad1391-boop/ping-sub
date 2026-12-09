@@ -1,4 +1,4 @@
-import { all, get, run } from "./db";
+import { all, run } from "./db";
 import { toEnglishDigits } from "./validate";
 import { currentUser, type User } from "./auth";
 import { NextResponse } from "next/server";
@@ -36,20 +36,6 @@ export function str(input: unknown, max = 500): string {
 export function num(input: unknown, fallback = 0): number {
   const n = typeof input === "number" ? input : parseInt(String(input ?? ""), 10);
   return Number.isFinite(n) ? n : fallback;
-}
-
-export function userFileScope(user: User) {
-  const company = get<{ id: number }>(
-    "SELECT company_id AS id FROM company_members WHERE user_id = ? LIMIT 1",
-    user.id,
-  );
-  return { userId: user.id, companyId: company?.id ?? null };
-}
-
-export function countFiles(userId: number) {
-  return (
-    get<{ c: number }>("SELECT COUNT(*) AS c FROM files WHERE user_id = ?", userId)?.c ?? 0
-  );
 }
 
 export function myCompanyMembers(userId: number) {
