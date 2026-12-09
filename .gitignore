@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.DS_Store
+
+# runtime data (local SQLite db + uploaded files)
+data/*.db
+data/*.db-*
+storage/*
+!storage/.gitkeep
+.testbuild/
+AGENTS.md
